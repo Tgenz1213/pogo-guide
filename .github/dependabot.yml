@@ -13,6 +13,34 @@ updates:
           - "@nuxt*"
           - "@vue*"
           - "vue*"
+          - "h3"
+      build-tooling:
+        patterns:
+          - "vite*"
+          - "@vitejs*"
+          - "rolldown*"
+          - "postcss*"
+          - "tailwindcss*"
+          - "@tailwindcss*"
+          - "esbuild*"
+      cloudflare-dependencies:
+        patterns:
+          - "wrangler"
+          - "@cloudflare*"
+          - "nitro-cloudflare-dev"
+          - "miniflare*"
+      sanity-dependencies:
+        patterns:
+          - "sanity"
+          - "@sanity*"
+          - "@portabletext*"
+          - "@nuxtjs/sanity"
+      test-tooling:
+        patterns:
+          - "vitest*"
+          - "@vitest*"
+          - "@playwright*"
+          - "@vue/test-utils"
       tooling-dependencies:
         patterns:
           - "eslint*"
@@ -26,3 +54,9 @@ updates:
       tiptap-dependencies:
         patterns:
           - "@tiptap*"
+      other-dependencies:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
