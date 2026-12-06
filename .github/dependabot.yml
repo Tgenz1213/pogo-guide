@@ -18,6 +18,8 @@ updates:
           - "@nuxtjs/sanity"
           - "@vue/test-utils"
       build-tooling:
+        exclude-patterns:
+          - "vitest*"
         patterns:
           - "vite*"
           - "@vitejs*"
