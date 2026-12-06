@@ -10,12 +10,12 @@
     }
   },
   "dependencies": {
-    "sanitize-html": "^2.17.7",
-    "zod": "^4.4.3"
+    "sanitize-html": "^2.18.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^26.5.1",
-    "@types/sanitize-html": "^2.16.1",
+    "@types/node": "^26.6.11",
+    "@types/sanitize-html": "^2.16.2",
     "typescript": "^6.0.3",
     "vitest": "^4.1.11"
   },
