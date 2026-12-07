@@ -1,10 +1,11 @@
 import { drizzle } from "drizzle-orm/d1";
 import * as schema from "../db/schema";
-import type { H3Event } from "h3";
 import type { D1Database } from "@cloudflare/workers-types";
 
-export function useDB(event: H3Event) {
-  const dbBinding = event.context.cloudflare?.env?.DB as D1Database | undefined;
+type CloudflareContext = { cloudflare?: { env?: { DB?: D1Database } } };
+
+export function useDB(event: { context: object }) {
+  const dbBinding = (event.context as CloudflareContext).cloudflare?.env?.DB;
   if (!dbBinding) {
     throw new Error("D1 database binding not found");
   }
