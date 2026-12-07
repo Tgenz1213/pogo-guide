@@ -6,6 +6,11 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 1
+    ignore:
+      # @cloudflare/vitest-pool-workers (latest 0.23.0) peers on vitest ^4.1.0;
+      # vitest 5 crashes the server test pool on startup. Remove once it supports 5.
+      - dependency-name: "vitest"
+        update-types: ["version-update:semver-major"]
     groups:
       nuxt-dependencies:
         patterns:
