@@ -1,4 +1,5 @@
 import { eq } from "drizzle-orm";
+import { getCookie, deleteCookie, sendRedirect } from "nuxt/server";
 import { users, bannedIdentities } from "../../db/schema";
 import { useDB } from "../../utils/db";
 import {
@@ -13,10 +14,6 @@ export default defineOAuthDiscordEventHandler({
   async onSuccess(event, { user }) {
     try {
       const db = useDB(event);
-      const config = useRuntimeConfig(event);
-      if (!config.session?.password) {
-        throw new Error("Missing NUXT_SESSION_PASSWORD runtime config");
-      }
 
       const providerAccountId = `discord:${user.id}`;
       const identityHash = await computeIdentityHash(providerAccountId);

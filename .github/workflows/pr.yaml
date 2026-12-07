@@ -292,7 +292,7 @@ jobs:
       - name: Provision preview auth secrets
         working-directory: web
         run: |
-          echo "$PREVIEW_SESSION_PASSWORD" | pnpm exec wrangler secret put NUXT_SESSION_PASSWORD --config wrangler.test.jsonc
+          echo "$PREVIEW_SESSION_PASSWORD" | pnpm exec wrangler secret put NUXT_APP_SECRET --config wrangler.test.jsonc
           echo "$E2E_LOGIN_TOKEN" | pnpm exec wrangler secret put NUXT_E2E_LOGIN_TOKEN --config wrangler.test.jsonc
 
       - name: Deploy preview queue consumer

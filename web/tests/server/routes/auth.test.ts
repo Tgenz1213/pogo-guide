@@ -10,6 +10,20 @@ import {
 import type { H3Event } from "h3";
 
 // Mocks
+vi.mock("nuxt/server", () => {
+  const delegate =
+    (name: "getCookie" | "deleteCookie" | "sendRedirect") =>
+    (...args: unknown[]) =>
+      (globalThis as unknown as Record<string, (...a: unknown[]) => unknown>)[
+        name
+      ]!(...args);
+  return {
+    getCookie: delegate("getCookie"),
+    deleteCookie: delegate("deleteCookie"),
+    sendRedirect: delegate("sendRedirect"),
+  };
+});
+
 const mockGetCookie = vi.fn();
 const mockDeleteCookie = vi.fn();
 const mockSendRedirect = vi.fn();

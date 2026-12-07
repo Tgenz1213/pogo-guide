@@ -1,6 +1,20 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import type { H3Event } from "h3";
 
+vi.mock("nuxt/server", () => {
+  const delegate =
+    (name: "getCookie" | "deleteCookie" | "sendRedirect") =>
+    (...args: unknown[]) =>
+      (globalThis as unknown as Record<string, (...a: unknown[]) => unknown>)[
+        name
+      ]!(...args);
+  return {
+    getCookie: delegate("getCookie"),
+    deleteCookie: delegate("deleteCookie"),
+    sendRedirect: delegate("sendRedirect"),
+  };
+});
+
 function stubOAuthGlobals() {
   vi.stubGlobal("defineOAuthDiscordEventHandler", (config: unknown) => config);
   vi.stubGlobal("defineOAuthGoogleEventHandler", (config: unknown) => config);
@@ -461,3 +475,34 @@ describe.each(providers)("OAuth super-admin protection ($name)", (provider) => {
     );
   });
 });
+
+describe.each(providers)(
+  "OAuth session secret handling ($name)",
+  (provider) => {
+    it("completes login when runtime config has no session.password (nuxt-auth-utils >= 0.6 seals sessions with NUXT_APP_SECRET)", async () => {
+      stubOAuthGlobals();
+      vi.stubGlobal("useRuntimeConfig", () => ({ session: {} }));
+      const redirect = vi.fn((_event: unknown, url: string) => url);
+      vi.stubGlobal("sendRedirect", redirect);
+      vi.doMock("../../../server/utils/db", () => ({
+        useDB: () => ({
+          select: vi.fn().mockReturnThis(),
+          from: vi.fn().mockReturnThis(),
+          where: vi.fn().mockResolvedValue([]),
+          insert: vi.fn().mockReturnThis(),
+          values: vi.fn().mockResolvedValue([{}]),
+          update: vi.fn().mockReturnThis(),
+          set: vi.fn().mockReturnThis(),
+        }),
+      }));
+
+      const { default: handler } = await import(provider.modulePath);
+      await (handler as OnSuccessHandler).onSuccess({} as unknown as H3Event, {
+        user: provider.oauthUser("user@example.com"),
+      });
+
+      expect(redirect).toHaveBeenCalledTimes(1);
+      expect(redirect.mock.calls[0]?.[1]).toBe("/");
+    });
+  },
+);
