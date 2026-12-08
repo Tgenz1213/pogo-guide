@@ -63,13 +63,13 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
     "@vitejs/plugin-vue": "^6.1.1",
-    "@vitest/ui": "^5.0.3",
-    "@vue/test-utils": "^2.5.1",
+    "@vitest/ui": "^5.1.2",
+    "@vue/test-utils": "^2.6.0",
     "drizzle-kit": "^0.31.11",
     "h3": "2.0.8",
     "nitro-cloudflare-dev": "^0.2.2",
     "tailwindcss": "4.3.5",
-    "vitest": "^4.1.11",
+    "vitest": "^4.1.12",
     "wrangler": "^4.171.0"
   }
 }
