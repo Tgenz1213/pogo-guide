@@ -52,7 +52,7 @@
   },
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "^0.23.0",
-    "@cloudflare/workers-types": "^5.20261203.1",
+    "@cloudflare/workers-types": "^5.20261214.1",
     "@nuxt/a11y": "1.0.0-alpha.1",
     "@nuxt/image": "^2.2.1",
     "@nuxtjs/color-mode": "^4.2.0",
@@ -70,6 +70,6 @@
     "nitro-cloudflare-dev": "^0.2.2",
     "tailwindcss": "4.3.5",
     "vitest": "^4.1.12",
-    "wrangler": "^4.171.0"
+    "wrangler": "^4.175.0"
   }
 }
