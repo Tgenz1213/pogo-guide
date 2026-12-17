@@ -58,7 +58,7 @@
     "@nuxtjs/color-mode": "^4.2.0",
     "@playwright/test": "^1.65.2",
     "@portabletext/types": "^4.0.3",
-    "@sanity/cli": "^8.39.1",
+    "@sanity/cli": "^8.42.0",
     "@sanity/client": "^8.18.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
